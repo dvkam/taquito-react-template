@@ -19,7 +19,7 @@ Preserve default SDK behavior while adding unbiased secure opt-in output orderin
 - Reviewer A used GPT-6 Astra. It found one remaining receipt-loss path.
 - Reviewer B used GPT-6.1 Sol. It reported no findings.
 
-The configured pstack defaults, Claude and Grok, were not available in this environment. These two available models replaced them. The reviewers read the same pstack rubric and code-quality instructions. They inspected actual files and callers independently.
+The default reviewer models were not available in this environment. These two available models replaced them. The reviewers read the same pstack rubric and code-quality instructions. They inspected actual files and callers independently.
 
 ## Act on
 

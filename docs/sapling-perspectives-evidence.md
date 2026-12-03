@@ -45,7 +45,7 @@ The Taquito proposal is a separate local branch, feat/3472-sapling-output-order,
 From the React template with Node 24 and existing dependencies:
 
 ```sh
-PAGES_BASE_PATH=/proof-lab/ pnpm build
+VITE_SAPLING_LAB=1 PAGES_BASE_PATH=/proof-lab/ pnpm build
 PORT=4187 PAGES_BASE_PATH=/proof-lab/ pnpm exec playwright test browser-tests/pool.pw.ts
 PORT=4188 PAGES_BASE_PATH=/proof-lab/ pnpm exec playwright test browser-tests/sapling.pw.ts --project chromium
 pnpm verify:pool-session

@@ -12,7 +12,7 @@ All pool reads and writes are serialized. Versions reject old application reques
 
 ## Separate verification evidence
 
-`PORT=4181 PAGES_BASE_PATH=/proof-lab/ pnpm test:pool` tests production browser artifacts, literal byte fields, exact public balances, viewing-key balances, memo recovery, stale requests and duplicate spends. Build with the same URL prefix first. The negative cases include underfunded/overfunded shields, attached value on private transfers/withdrawals, modified proofs and changed signed recipient bytes. The local client rejects these during protocol preapplication. It checks unchanged stored state, payer and recipient balances. This is not a test of fees for deliberately injected failed operations.
+`PORT=4181 PAGES_BASE_PATH=/proof-lab/ pnpm test:pool` tests production browser artifacts, literal byte fields, exact public balances, viewing-key balances, memo recovery, stale requests and duplicate spends. Build with `VITE_SAPLING_LAB=1` and the same URL prefix first. The negative cases include underfunded/overfunded shields, attached value on private transfers/withdrawals, modified proofs and changed signed recipient bytes. The local client rejects these during protocol preapplication. It checks unchanged stored state, payer and recipient balances. This is not a test of fees for deliberately injected failed operations.
 
 `pnpm test:compat` separately runs the original wallet/counter tests. The original proof-only experiment also remains available and has its own browser tests.
 

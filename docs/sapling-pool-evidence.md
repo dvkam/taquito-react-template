@@ -49,4 +49,4 @@ The later public-observer/Alice/Bob interface, production session recovery, publ
 
 Open `http://localhost:4180/proof-lab/`, choose **Open Sapling lab**, then **Run local payment cycle**. The preview is left running. Each run creates a fresh isolated local pool.
 
-From the React template, `pnpm sapling:setup` prepares the pinned runtime. Build with `PAGES_BASE_PATH=/proof-lab/ pnpm build`, then serve with `PAGES_BASE_PATH=/proof-lab/ pnpm sapling:serve`. For browser tests, use a free port such as `PORT=4181 PAGES_BASE_PATH=/proof-lab/ pnpm test:pool`. `pnpm verify:pool-session` reruns the bounded guard check.
+From the React template, `pnpm sapling:setup` prepares the pinned runtime. Build with `VITE_SAPLING_LAB=1 PAGES_BASE_PATH=/proof-lab/ pnpm build`, then serve with `PAGES_BASE_PATH=/proof-lab/ pnpm sapling:serve`. For browser tests, use a free port such as `PORT=4181 PAGES_BASE_PATH=/proof-lab/ pnpm test:pool`. `pnpm verify:pool-session` reruns the bounded guard check.
