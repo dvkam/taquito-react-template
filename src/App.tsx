@@ -3,7 +3,10 @@ import { useWalletSession } from './useWalletSession';
 import { network } from './network';
 import './App.css';
 
-const SaplingLab = lazy(() => import('./sapling/SaplingLab'));
+// The lab needs local proving parameters and Octez, so the Pages site builds without it.
+// Vite replaces the flag at build time; when it is off the lab chunks and workers are not emitted.
+const SaplingLab =
+  import.meta.env.VITE_SAPLING_LAB === '1' ? lazy(() => import('./sapling/SaplingLab')) : null;
 
 function TransferForm({
   pending,
@@ -208,12 +211,14 @@ function App() {
           </button>
         </div>
       </section>
-      <div className="wallet-controls" style={{ marginTop: '2rem' }}>
-        <button aria-expanded={labOpen} onClick={() => setLabOpen(!labOpen)}>
-          {labOpen ? 'Close Sapling lab' : 'Open Sapling lab'}
-        </button>
-      </div>
-      {labOpen && (
+      {SaplingLab && (
+        <div className="wallet-controls" style={{ marginTop: '2rem' }}>
+          <button aria-expanded={labOpen} onClick={() => setLabOpen(!labOpen)}>
+            {labOpen ? 'Close Sapling lab' : 'Open Sapling lab'}
+          </button>
+        </div>
+      )}
+      {SaplingLab && labOpen && (
         <Suspense fallback={<output aria-live="polite">Opening Sapling lab…</output>}>
           <SaplingLab />
         </Suspense>
