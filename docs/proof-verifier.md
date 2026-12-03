@@ -21,7 +21,7 @@ Configuration overrides are `SAPLING_OCTEZ_CLIENT`, `SAPLING_MOCKUP_DIR`, and `S
 - [Mockup documentation](https://octez.tezos.com/docs/user/mockup.html)
 - [SAPLING_VERIFY_UPDATE protocol semantics](https://octez.tezos.com/docs/active/sapling.html)
 - [Canonical parameter lookup implementation](https://gitlab.com/tezos/tezos/-/blob/octez-v25.3/src/lib_sapling/rustzcash.ml)
-- [Taquito parameter manifest](https://github.com/ecadlabs/taquito/blob/8ecb7ad0db4af8dbfa1282385351dde28107e973/packages/taquito-sapling/src/sapling-params-manifest.json)
+- [Taquito parameter manifest](https://github.com/ecadlabs/taquito/blob/v25.2.0/packages/taquito-sapling/src/sapling-params-manifest.json)
 
 The verifier is an independent protocol implementation, not independent cryptographic research: both implementations implement the Sapling construction and use the same trusted setup. This fixture checks a one-output shield, not spend authorization, double spends, or arbitrary pool histories.
 

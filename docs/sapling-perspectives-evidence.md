@@ -51,4 +51,4 @@ PORT=4188 PAGES_BASE_PATH=/proof-lab/ pnpm exec playwright test browser-tests/sa
 pnpm verify:pool-session
 ```
 
-Use tools/serve-sapling.mjs for the local preview. See docs/sapling-perspectives.md for usage, docs/drafts/sapling-perspectives-pr.md for the local PR description, and outputs/3472-local/draft-pr-description.md in the task workspace for the separate SDK draft.
+Use tools/serve-sapling.mjs for the local preview. See docs/sapling-perspectives.md for usage.

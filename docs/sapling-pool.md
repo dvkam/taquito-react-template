@@ -1,6 +1,6 @@
 # Funded local Sapling cycle
 
-Run `pnpm sapling:setup`, then `PAGES_BASE_PATH=/proof-lab/ pnpm build` and `PAGES_BASE_PATH=/proof-lab/ pnpm sapling:serve`. Open the local lab and choose **Run local payment cycle**. Every run creates a fresh isolated mockup in `.cache/sapling/pool-*`. Its disk context persists for inspection. Restarting the server clears its in-memory session handles. It does not remove disk contexts.
+Run `pnpm sapling:setup`, then `VITE_SAPLING_LAB=1 PAGES_BASE_PATH=/proof-lab/ pnpm build` and `PAGES_BASE_PATH=/proof-lab/ pnpm sapling:serve`. Open the local lab and choose **Run local payment cycle**. Every run creates a fresh isolated mockup in `.cache/sapling/pool-*`. Its disk context persists for inspection. Restarting the server clears its in-memory session handles. It does not remove disk contexts.
 
 The pool contract in `tools/privacy-pool.tz` follows Taquito's `integration-tests/data/single_sapling_state_contract_jakarta_michelson.ts` at commit 8ecb7ad0db4af8dbfa1282385351dde28107e973. It accepts a list of transactions, verifies signed bound data and consumes nullifiers. Its amount accumulator enforces the one-to-one mutez conversion. Unshielding pays the implicit account unpacked from signed bound data. Existing deprecated DIIP macros are retained to preserve this source verbatim.
 

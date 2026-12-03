@@ -1,6 +1,8 @@
 # SDK refresh, 20 November 2026
 
-The lab uses one coherent source build from Taquito commit `d2915a1bfbf6bf9f2a761ad7c4349f7ea64f9a74`. See [the vendor guide](../vendor/README.md) for package and build provenance. This is a Linux x64 local proof of concept with published disposable keys.
+> **Superseded.** The build used here, Taquito `d2915a1b`, predates the fix for [GHSA-6r9w-cxjj-5776](https://github.com/ecadlabs/taquito/security/advisories/GHSA-6r9w-cxjj-5776): it reuses one commitment trapdoor across all outputs and one spend randomizer across all inputs. The lab now uses the published `@taquito/sapling` 25.2.0, and the vendor build, its manifest and its verifiers were removed. See [the evidence index](evidence/README.md).
+
+This run used one source build from Taquito commit `d2915a1bfbf6bf9f2a761ad7c4349f7ea64f9a74`. This is a Linux x64 local proof of concept with published disposable keys.
 
 ## Bug-fix evidence
 
@@ -35,4 +37,4 @@ This measures one position signal. It does not establish anonymity against value
 
 ## Repeat the checks
 
-Follow the [source snapshot guide](../vendor/README.md) and [experiment commands](../experiments/output-order/README.md). `pnpm build` checks installed SDK bytes, types, lint, formatting and unit tests. `pnpm verify:sdk-cache`, `pnpm test:compat` and `pnpm verify:pool-session` run the separate controls. After `pnpm sapling:setup`, `pnpm test:browser` runs the three-engine local suite. The output-order guide describes the additional current-build protocol run and verification.
+The source snapshot tooling used for this run (`vendor/`, `tools/build-sdk-vendor.py`, `pnpm verify:sdk` and `pnpm verify:sdk-cache`) was removed with the switch to 25.2.0; it remains in the branch history. Current commands are in the [experiment guide](../experiments/output-order/README.md). `pnpm test:compat` and `pnpm verify:pool-session` run the separate controls. After `pnpm sapling:setup`, `pnpm test:browser` runs the three-engine local suite. The output-order guide describes the additional current-build protocol run and verification.

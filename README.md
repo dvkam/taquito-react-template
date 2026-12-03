@@ -4,7 +4,9 @@ A React starter for connecting a Tezos wallet, sending test XTZ, and calling a c
 
 ## Local Sapling proof experiment
 
-The local branch includes a real browser-worker proof lab with an independent Octez checker. Read [setup, operation, and verification instructions](docs/sapling-experiment.md). The proof-only mode uses disposable public fixture keys and submits no transaction. The funded local cycle is described below. Its verifier runs only through the local experiment server.
+The local branch includes a real browser-worker proof lab with an independent Octez checker. It uses the published `@taquito/sapling` 25.2.0. Read [setup, operation, and verification instructions](docs/sapling-experiment.md). The proof-only mode uses disposable public fixture keys and submits no transaction. The funded local cycle is described below. Its verifier runs only through the local experiment server.
+
+The lab is only built with `VITE_SAPLING_LAB=1`. Without it, as on GitHub Pages, the app has no lab button, chunks, workers or WASM; `tools/check-lab-gate.mjs` checks this after every build.
 
 ## Run locally
 
@@ -24,7 +26,9 @@ pnpm build
 pnpm preview
 ```
 
-The build verifies the installed SDK package bytes, then runs type-aware Oxlint, Oxfmt, strict TypeScript checks for the app and tools, Vitest tests, and Vite's production build. GitHub Actions runs the same command on pushes and pull requests. Tests use controlled wallet responses and need no account or private key.
+The build runs type-aware Oxlint, Oxfmt, strict TypeScript checks for the app and tools, Vitest tests, Vite's production build and the lab gate check. GitHub Actions runs the same command on pushes and pull requests, then builds once more with the lab. Wallet tests use controlled responses and need no account or private key of your own. The Sapling tests and the lab use the three published BIP39 test mnemonics in `src/sapling/fixture.ts`; never fund those accounts.
+
+`pnpm test:proofs` is separate because it needs `pnpm sapling:setup` (Octez and about 49 MiB of proving parameters) and takes about ten minutes. It builds real Sapling transactions and checks that each output has its own commitment trapdoor and each spend its own `rk`.
 
 Use `pnpm test`, `pnpm check`, or `pnpm format` for individual tasks. `pnpm-workspace.yaml` enables automatic deduplication. Keep `pnpm-lock.yaml` committed.
 
@@ -56,7 +60,7 @@ The wallet libraries still account for most of the production bundle. Splitting 
 
 Live demo: [dvkam.github.io/taquito-react-template](https://dvkam.github.io/taquito-react-template/).
 
-The Pages workflow deploys pushes to `master` after the full build and checks pass. It can also be run manually from that branch. The workflow uses GitHub Pages metadata to set the asset base path, while local development keeps `/`.
+The Pages workflow deploys pushes to `master` after the full build and checks pass. It can also be run manually from that branch. It does not set `VITE_SAPLING_LAB`, so the deployed site has no Sapling lab. The workflow uses GitHub Pages metadata to set the asset base path, while local development keeps `/`.
 
 To build the Pages layout locally:
 
@@ -75,12 +79,10 @@ See [the local pool guide](docs/sapling-pool.md) for setup and independent accep
 
 ### Output-order privacy experiment
 
-The local [output-order experiment](experiments/output-order/README.md) compares omitted, preserve and randomized modes in the same pinned current SDK. Its mocked position measurements and real protocol compatibility checks are separate. Output ordering shipped in [Taquito PR #3499](https://github.com/ecadlabs/taquito/pull/3499). The ordinary app keeps the default preserved order. Read the [current SDK provenance](vendor/README.md) and the [historical results](docs/sapling-output-order-experiment.md) for the scope and limits.
+The local [output-order experiment](experiments/output-order/README.md) compares omitted, preserve and randomized modes in the installed `@taquito/sapling` 25.2.0. Its mocked position measurements and real protocol compatibility checks are separate. Output ordering shipped in [Taquito PR #3499](https://github.com/ecadlabs/taquito/pull/3499). The ordinary app keeps the default preserved order. Read the [historical results](docs/sapling-output-order-experiment.md) for the scope and limits.
 
 ### Inspect the funded cycle
 
 The local cycle has separate Public observer, Alice, and Bob reports. See [perspective usage](docs/sapling-perspectives.md) and [executed evidence](docs/sapling-perspectives-evidence.md). The selector uses published demo keys and provides no access control.
 
-See the [28 October refresh evidence](docs/evidence/sapling-refresh-2026-10-28/README.md) for historical privacy measurements, separate compatibility results, and the [review record](docs/evidence/sapling-refresh-2026-10-28/review.md).
-
-See [the November SDK refresh](docs/sdk-refresh-2026-11-20.md) for the current source pin and separate proof, privacy and compatibility gates.
+The [evidence index](docs/evidence/README.md) lists every run and its status. The [28 October refresh](docs/evidence/sapling-refresh-2026-10-28/README.md) and the [November SDK refresh](docs/sdk-refresh-2026-11-20.md) used Taquito builds affected by [GHSA-6r9w-cxjj-5776](https://github.com/ecadlabs/taquito/security/advisories/GHSA-6r9w-cxjj-5776) and are kept as stale records.

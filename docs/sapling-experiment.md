@@ -14,9 +14,9 @@ pnpm sapling:experiment
 
 Open `http://127.0.0.1:4180`. Choose **Open Sapling lab**, then **Prepare proof**. Preparation downloads the authenticated parameters and runs real cryptography. Choose **Verify with Octez** to perform the separate protocol check. Opening the panel alone does not load the worker, WASM, or proving parameters.
 
-The setup downloads a pinned Octez Linux binary and about 49.2 MiB of parameters into ignored `.cache/sapling`. It checks each SHA-256 digest and creates a local Tallinn mockup. See [verifier provenance](proof-verifier.md) for the exact binary, protocol, paths, and limits. The browser uses [the local pinned Sapling build](../vendor/README.md). All required Taquito packages come from one pinned source build. The vendor guide records the source revision, package hashes and dependency-graph checks.
+The setup downloads a pinned Octez Linux binary and about 49.2 MiB of parameters into ignored `.cache/sapling`. It checks each SHA-256 digest and creates a local Tallinn mockup. See [verifier provenance](proof-verifier.md) for the exact binary, protocol, paths, and limits. The browser uses the published `@taquito/sapling` 25.2.0 package pinned in `pnpm-lock.yaml`.
 
-The local server serves the **production build**, parameters, and the verifier endpoint. Ordinary `pnpm dev`, `pnpm preview`, and the public GitHub Pages deployment do not provide the local verifier or parameter endpoints. Do not deploy this experiment server. It binds to loopback, checks request origins for verification, caps request size, and permits one active verifier request.
+The local server serves the **production build**, parameters, and the verifier endpoint. The lab is only built when `VITE_SAPLING_LAB=1` is set; `pnpm sapling:experiment` and `pnpm test:sapling` set it. The public GitHub Pages build leaves it out, and `pnpm dev` or `pnpm preview` do not provide the local verifier or parameter endpoints. Do not deploy this experiment server. It binds to loopback, checks request origins for verification, caps request size, and permits one active verifier request.
 
 ## What the controls mean
 
@@ -29,18 +29,19 @@ The published test account offers no privacy. The memo and recipient are encrypt
 ## Verification commands
 
 ```sh
-pnpm build
+VITE_SAPLING_LAB=1 pnpm build
 pnpm test:compat
 pnpm exec playwright install chromium firefox webkit
 pnpm test:browser
+pnpm test:proofs
 ```
 
-`pnpm build` runs strict lint, formatting, type checks, all unit tests, and the production build. `pnpm test:compat` retains the 45 original wallet/counter/transfer checks and adds a missing-network account regression for the refreshed Beacon interface. Browser tests execute the emitted module worker and real WASM in all three engines, check literal protocol fields, verify the transaction with Octez, and require proof/signature mutations to fail cryptographic verification.
+`pnpm build` runs strict lint, formatting, type checks, all unit tests, and the production build. `pnpm test:compat` retains the 45 original wallet/counter/transfer checks and adds a missing-network account regression for the refreshed Beacon interface. Browser tests execute the emitted module worker and real WASM in all three engines, check literal protocol fields, verify the transaction with Octez, and require proof/signature mutations to fail cryptographic verification. `pnpm test:proofs` builds real shield, transfer, two-input and withdrawal transactions in Node, applies them to a fresh Octez mockup pool, and checks that every output has its own commitment trapdoor and every spend its own `rk`.
 
 For a deployment prefix, build and serve with the same value:
 
 ```sh
-PAGES_BASE_PATH=/proof-lab/ pnpm build
+VITE_SAPLING_LAB=1 PAGES_BASE_PATH=/proof-lab/ pnpm build
 PAGES_BASE_PATH=/proof-lab/ pnpm sapling:serve
 ```
 

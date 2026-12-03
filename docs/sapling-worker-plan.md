@@ -4,7 +4,7 @@
 
 Start from template commit `020aecc`, preserving its existing wallet and counter behavior. Use a local branch and local commits only. The baseline build passes all 45 tests. No wallet request, live origination, or chain injection belongs to this experiment.
 
-The experiment prepares a real one-output Sapling shielding transaction in a module worker, using a disposable published test mnemonic, fixed chain and contract identifiers, an empty pool fixture, an eight-byte memo limit, and one mutez. It uses built Sapling artifacts from pinned merged Taquito source `8ecb7ad0`. Proving parameters retain the upstream SHA-256 checks.
+The experiment prepares a real one-output Sapling shielding transaction in a module worker, using a disposable published test mnemonic, fixed chain and contract identifiers, an empty pool fixture, an eight-byte memo limit, and one mutez. It first used Sapling artifacts built from Taquito source `8ecb7ad0`. The lab now uses the published `@taquito/sapling` 25.2.0 package. Proving parameters retain the upstream SHA-256 checks.
 
 ## Architecture
 

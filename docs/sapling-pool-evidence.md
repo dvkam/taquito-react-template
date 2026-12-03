@@ -2,7 +2,9 @@
 
 Completed locally on 21 October 2026. No public deployment, GitHub post or push.
 
-Source revision before this evidence-only commit: `c32b7e98d7ef1112db5199e72c505a74e774354c`. The pool session implementation and bounded verification correspond to `ed9948b1a1848d7f89680ad034ed9cafa0fe2ab6`. Baseline was `322e0d3523604f82276d07d7fb350fdd9ec7de48`.
+Source revision before this evidence-only commit: `5c3d8768388f063cfeefad2c39247727ad34197e`. The pool session implementation and bounded verification correspond to `3e8a2e8e5e4e97562e05dc1888de9b4b83ee7e0f`. Baseline was `b6830b7ccb1b37b085e60e5463d7cdf0ebcaa2ae`. These are the hashes after the branch was rebased; the run recorded `c32b7e98`, `ed9948b1` and `322e0d35`.
+
+> **Stale SDK.** This run used a Taquito build from before the fix for [GHSA-6r9w-cxjj-5776](https://github.com/ecadlabs/taquito/security/advisories/GHSA-6r9w-cxjj-5776). The balances below still hold, but the private transfer reused one commitment trapdoor across its payment and change outputs. See [the evidence index](evidence/README.md).
 
 ## Observed result
 
