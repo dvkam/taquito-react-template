@@ -166,35 +166,22 @@ settings:
   excludeLinksFromLockfile: false
   linkWorkspacePackages: false
 
-overrides:
-  '@taquito/beacon-wallet': file:vendor/d2915a1b/taquito-beacon-wallet-25.1.1.tgz
-  '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-  '@taquito/http-utils': file:vendor/d2915a1b/taquito-http-utils-25.1.1.tgz
-  '@taquito/local-forging': file:vendor/d2915a1b/taquito-local-forging-25.1.1.tgz
-  '@taquito/michel-codec': file:vendor/d2915a1b/taquito-michel-codec-25.1.1.tgz
-  '@taquito/michelson-encoder': file:vendor/d2915a1b/taquito-michelson-encoder-25.1.1.tgz
-  '@taquito/rpc': file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz
-  '@taquito/sapling': file:vendor/d2915a1b/taquito-sapling-25.1.1.tgz
-  '@taquito/signer': file:vendor/d2915a1b/taquito-signer-25.1.1.tgz
-  '@taquito/taquito': file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz
-  '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
-
 importers:
 
   .:
     dependencies:
       '@taquito/beacon-wallet':
-        specifier: file:vendor/d2915a1b/taquito-beacon-wallet-25.1.1.tgz
-        version: file:vendor/d2915a1b/taquito-beacon-wallet-25.1.1.tgz
+        specifier: 25.2.0
+        version: 25.2.0
       '@taquito/sapling':
-        specifier: file:vendor/d2915a1b/taquito-sapling-25.1.1.tgz
-        version: file:vendor/d2915a1b/taquito-sapling-25.1.1.tgz
+        specifier: 25.2.0
+        version: 25.2.0
       '@taquito/taquito':
-        specifier: file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz
-        version: file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz
+        specifier: 25.2.0
+        version: 25.2.0
       '@taquito/utils':
-        specifier: file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
-        version: file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+        specifier: 25.2.0
+        version: 25.2.0
       buffer:
         specifier: ^6.0.3
         version: 6.0.3
@@ -326,29 +313,29 @@ packages:
     resolution: {integrity: sha512-OoKoR0f76dCY666JlcbhmVTs2drYj1GUXZTYTcbUgJjh9Nv41aFfZ21bPQTERm5+L5cBDo466NltB2lplS5GBw==}
     engines: {node: '>=20.19.0'}
 
-  '@ecadlabs/beacon-core@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-z1Wk3H8DP+PhGZiEU884hhSCakV1ghmel7n4LbL0RhFsTAMWnYr2bjEtMpFYm5qQDyaSwKDGXPEl8BZu19OSXQ==}
+  '@ecadlabs/beacon-core@4.9.0-ecad':
+    resolution: {integrity: sha512-6hREdTqON0UaiJvnxRhAMZFxRTVbRwT27hv5u1WSN32yxG3vEi4mxEY23uVm6ae+AbVL6oRGltEu8Tla8itqYw==}
 
-  '@ecadlabs/beacon-dapp@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-QbU4XQ87Qofa9MFYp0DfrBF+tzc62R01GcGXnp4rzqxyLEwlk/neqHQ0Eq9GoKDSe7sR34LaTCrBd9ioZtkl5A==}
+  '@ecadlabs/beacon-dapp@4.9.0-ecad':
+    resolution: {integrity: sha512-p1rcVZGod3MsYno9lG6AcdVm3o1y4CMbwVxbRBaIN7NuHc9G9En81oLLGPiKdWI5Ccx455Bnd+PVtfrkN3UYZg==}
 
-  '@ecadlabs/beacon-transport-matrix@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-RcuZpJVYZcbJ0CK7QgzQwBMxLjQh2KsffipVv9DSDg/WIgyj05nbwh7Hp9qKVTRtlR3NZM/f6r2YjOdb8jUpAA==}
+  '@ecadlabs/beacon-transport-matrix@4.9.0-ecad':
+    resolution: {integrity: sha512-Dhr8by9XGFTtaC6kQ9naOqO4P0moJMJx/CckGPevh29OcEeDfflBQJEUeduzS6cxIJjRwvUacoIwfZvwoalPaA==}
 
-  '@ecadlabs/beacon-transport-postmessage@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-22uTVkCt1J4JuXfex1GsPoIY9ULdic3l/CBnLSFseVDqHV8IB4YkFqF3P1bh7fgFsm+z9iA87ne4LfaEySzLog==}
+  '@ecadlabs/beacon-transport-postmessage@4.9.0-ecad':
+    resolution: {integrity: sha512-JsifjuAd07R58oKLLeFwKNcolLVwYqEuouc/9g/5/+OoaF8n/wgXQDe3vj0+yGTnjUPiKrh0Fh33LtI79u7N+A==}
 
-  '@ecadlabs/beacon-transport-walletconnect@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-yDMZaaFP2T17Vf9bFtElDx2dWe7+D5sXJzrs6n50E3o8LA/E3nJvp3V10aO2SnIuuqlAq923RyiHzdKAPXTl3Q==}
+  '@ecadlabs/beacon-transport-walletconnect@4.9.0-ecad':
+    resolution: {integrity: sha512-S5XKB7b2e3YehniVd/3t+88UphOkQQCjVLq7Vyz6CS7o3xpoaTofJfhWiLDtXLj9rMJPmX4EWj1Kg9EpiUaZyA==}
 
-  '@ecadlabs/beacon-types@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-PpH4hwJY59odEH/MxNkx5uAp3JVPPspcArynET6QZs4q7GHP5I4X1hObn3x+t5nHsT8MHhUklT+7Mf5OTxXb1A==}
+  '@ecadlabs/beacon-types@4.9.0-ecad':
+    resolution: {integrity: sha512-TKrS8r6NpxdYt3T7xXbIRRKXcn8RseckfyaHB7vEkkBTK2UMVZ0H1RSgO9flvdJwK52y58Vf5Ymuw+R4CMuJGQ==}
 
-  '@ecadlabs/beacon-ui@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-ZNN9Q0kT2zi9p49Tup9+1tq2UmEpTDH/2do6/N2MDD4LBYGx8F/nhN8wF9gkHlyCwDA2P9/vUTB+6U6hXTwkZg==}
+  '@ecadlabs/beacon-ui@4.9.0-ecad':
+    resolution: {integrity: sha512-zmXMG65CnHiYsOKA+vd6T7i00NqE4y22BJP/HUTYrR68VTLV4eP/o0iWppE0HtFAfx/sAukPMm/vl5Mo6XR4kg==}
 
-  '@ecadlabs/beacon-utils@4.9.0-ecad-beta.6':
-    resolution: {integrity: sha512-3RKiJDWouM2kUuaqwLr5YhyQ2/jh9F2UhyOh1At2rWOG2FhDfZGOg2Y5Y90JnmNYdeCds/vsop/39DyE32IghQ==}
+  '@ecadlabs/beacon-utils@4.9.0-ecad':
+    resolution: {integrity: sha512-LA8txuaw3LcxTD2LqJ9lr6gYLFSND/FUJ/nPzHq7U37f9XJlt/+tc4UqV5CklgAUv7KXsEBCuWDnAPz9MHEbSg==}
 
   '@ethersproject/address@5.8.0':
     resolution: {integrity: sha512-GhH/abcC46LJwshoN+uBNoKVFPxUuZm6dA257z0vZkKmU1+t8xTn8oK7B9qrj8W2rFRMch4gbJl6PmVxjxBEBA==}
@@ -1010,63 +997,52 @@ packages:
   '@stablelib/xsalsa20@2.0.1':
     resolution: {integrity: sha512-qFfcqrIqcZo40bAEpDSAbIcfE+8WFo+4HtzmlO+G8ObKukIaWGIROvz64NEYv50lQodY5OoQV3koC2EXXI9ofw==}
 
-  '@taquito/beacon-wallet@file:vendor/d2915a1b/taquito-beacon-wallet-25.1.1.tgz':
-    resolution: {integrity: sha512-2ufR0h9hWbIGbapUtnVcbAfWKT8NtFZua1tUlxuwaz8rw1hEz4KXWCJcejM7xMqEpMsa1ay9J3hXLOgtxAu5NA==, tarball: file:vendor/d2915a1b/taquito-beacon-wallet-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/beacon-wallet@25.2.0':
+    resolution: {integrity: sha512-4khQO16s/x//7uhj7FNpfhKPhspRImtO8NH6cCaQ/0lE/7o6NoJuRpVGNV6UEjaNEj4Xi40mOO52pS9OObxm/g==}
     engines: {node: '>=22'}
 
-  '@taquito/core@file:vendor/d2915a1b/taquito-core-25.1.1.tgz':
-    resolution: {integrity: sha512-HaTdpkzSTSlQ/EFzQ1Z25MjIQJK7fp59PsUkMig/MLXJ5L1+fq3Zarl3YJt3ULS5RFSVvqWQ2E9+rymMvVTh5g==, tarball: file:vendor/d2915a1b/taquito-core-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/core@25.2.0':
+    resolution: {integrity: sha512-geiDVWhBRwxxlwAf+4Fm2qBYMx5kC/0XrCwF1E5oYsQDbF1KOT37+jgVY5E4kfMm6fK4qMSl1NKL/6E3hYRI8Q==}
     engines: {node: '>=22'}
 
-  '@taquito/http-utils@file:vendor/d2915a1b/taquito-http-utils-25.1.1.tgz':
-    resolution: {integrity: sha512-Nt/KTPAhj3vDe7EkyD35FCvhzJvCYtvU5dix5r1j60GdT0/EUxcIAuRt+kYDmZ9JYlP0/hME66gXc1xCmlRK7g==, tarball: file:vendor/d2915a1b/taquito-http-utils-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/http-utils@25.2.0':
+    resolution: {integrity: sha512-mwVyFjiJRqtMDBNhRwLAGVd0WhH7jvajWAEVKzko0z3SUwbIyUUyX80Vd/3IJ1UxKgpw9kBP+xvXUQBn9wohZA==}
     engines: {node: '>=22'}
 
-  '@taquito/local-forging@file:vendor/d2915a1b/taquito-local-forging-25.1.1.tgz':
-    resolution: {integrity: sha512-T58C1imuDn/r4RwIKJSlUUWUADZXGodhvkQG0nW8zU3Tn++Wf1FBEEfj3wCVB+omvOykeeuG738Q0rUhU5eIuQ==, tarball: file:vendor/d2915a1b/taquito-local-forging-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/local-forging@25.2.0':
+    resolution: {integrity: sha512-oxLecqkAf3euA/6jK9gOBnuhhprTJMKMPJOsMpNc6fr8msgMdJ8YzUwjXIjevWRhJQZYOWEvAPSxohJ1cRiIMw==}
     engines: {node: '>=22'}
 
-  '@taquito/michel-codec@file:vendor/d2915a1b/taquito-michel-codec-25.1.1.tgz':
-    resolution: {integrity: sha512-wdgrBOZ9Xqzzdh0+Nu6ipewp5EE+HyECBiDRQKLePZgbPNOFQa09Wyp1wqby9pOvX5vlPvzUrLruDjh1qWocgQ==, tarball: file:vendor/d2915a1b/taquito-michel-codec-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/michel-codec@25.2.0':
+    resolution: {integrity: sha512-HHjN/tXjtFKekYpN5ff++SojUgH16Dthiw9f8bGleO76H0GW/AU7p+LPPvTBRfFFyOuM/VG+1+kdvrJv/WMkYg==}
     engines: {node: '>=22'}
 
-  '@taquito/michelson-encoder@file:vendor/d2915a1b/taquito-michelson-encoder-25.1.1.tgz':
-    resolution: {integrity: sha512-qNOZpNQp9bJIxhc/7vVvNwS+JhaHpgFShWCprBVo6UbThoKi3xezoOM9yERyLp89hrAaFExCeXIBYhGg7StPKA==, tarball: file:vendor/d2915a1b/taquito-michelson-encoder-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/michelson-encoder@25.2.0':
+    resolution: {integrity: sha512-4hjjT7ZcTr9onEVxRFX9hl//ZX7h7l2pQPh6eX4mki9xQYbQA/z1NuZSQRk7im8tskyVqyaAgwOdrJtotRMG2w==}
     engines: {node: '>=22'}
 
-  '@taquito/rpc@file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz':
-    resolution: {integrity: sha512-Fxe+ufRGdFUA8Ws4AwYNZn5bNaW3e1j9c7Ul2Ca8aG7U8LZQeyXu72CQllHyGxx72QnKKFVMD3m1AoXtBxZYQw==, tarball: file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/rpc@25.2.0':
+    resolution: {integrity: sha512-fxUnC0xz9ptgN1ZgS/s6WYCMZDUl8ZbtItwK/olaa7c1xk2v76uojeTyxN1yPUKcqCrwKln6HosyebZxFYNWfg==}
     engines: {node: '>=22'}
 
   '@taquito/sapling-wasm@0.3.0':
     resolution: {integrity: sha512-VrUYh8pMVZVD4qQfDTEWSnDeRXN0pea1+bKT3iF6YsQ2IlxkOzFb5vdJhDHRwLR+6+u96UU1tl2o802NbXoSZA==}
     engines: {node: '>=22'}
 
-  '@taquito/sapling@file:vendor/d2915a1b/taquito-sapling-25.1.1.tgz':
-    resolution: {integrity: sha512-EjjwAwUXo1ne0HUp/SaSI/NF5hhaczjAt0JP7HRki7QcsoJz+CSxKO08jFBLTxvA0HDmIyoN9KzrFR96/cvI8A==, tarball: file:vendor/d2915a1b/taquito-sapling-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/sapling@25.2.0':
+    resolution: {integrity: sha512-85QIqhAdJNSv1N8uhUDG42HN21A8aOSSoICw96PIKXykHLll1dYb0hqYD/sNxAPLrQmp3DXlRyI3hJD/6neEGg==}
     engines: {node: '>=22'}
 
-  '@taquito/signer@file:vendor/d2915a1b/taquito-signer-25.1.1.tgz':
-    resolution: {integrity: sha512-gUEzupjESQTiykDV+svoqZXmAAQ7FXiDrgL3MoMBqBZLlqGdwC4AZP8JwNB9oI8zWJ5vUbaMLqSVEQXjqrGAhg==, tarball: file:vendor/d2915a1b/taquito-signer-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/signer@25.2.0':
+    resolution: {integrity: sha512-xFO1O5SPsQYXSalnxdqqY74UUrELnDEv8rsG/Ub+OB+belU0RJzkuM4MSdaEZjcfSaFxbemUpJnFvluskEirfg==}
     engines: {node: '>=22'}
 
-  '@taquito/taquito@file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz':
-    resolution: {integrity: sha512-rzEnrJGoUBY+9pEg0Il9tCyC6RZDHsKDyUB71uWDz8YL95YgDoVPFwShMKcQFQVzfFHHyv8LE7krGHiPLjXfWw==, tarball: file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/taquito@25.2.0':
+    resolution: {integrity: sha512-oPTBeNaDdBByzkMtY0XQV+3osm3urnEFIF2N6nqwC8U2H1yVVKIkdXvPM99XhtVGkyltl2vVGBOyMb+8dAnU0Q==}
     engines: {node: '>=22'}
 
-  '@taquito/utils@file:vendor/d2915a1b/taquito-utils-25.1.1.tgz':
-    resolution: {integrity: sha512-4baxxKzST+KoRmBwFGRaah64yS0mWc54a/rPYXf45xbWOax5LBD7Ml0uru+WLr3uUGcv3FB1dsI+2QDmU7RYEw==, tarball: file:vendor/d2915a1b/taquito-utils-25.1.1.tgz}
-    version: 25.1.1
+  '@taquito/utils@25.2.0':
+    resolution: {integrity: sha512-SZ+EJJuFJ6YDTiTfNVBPeLgMSdCZpuy+SZ62pJJTe2EEc2i+v+REXfMeGSu7iv8TEuRXkjmePthWu5yB9BV6ZQ==}
     engines: {node: '>=22'}
 
   '@testing-library/dom@10.4.2':
@@ -2418,10 +2394,10 @@ snapshots:
 
   '@csstools/css-tokenizer@4.0.2': {}
 
-  '@ecadlabs/beacon-core@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-core@4.9.0-ecad':
     dependencies:
-      '@ecadlabs/beacon-types': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-utils': 4.9.0-ecad-beta.6
+      '@ecadlabs/beacon-types': 4.9.0-ecad
+      '@ecadlabs/beacon-utils': 4.9.0-ecad
       '@noble/hashes': 1.7.0
       '@stablelib/blake2b': 2.0.1
       '@stablelib/nacl': 2.0.1
@@ -2430,15 +2406,15 @@ snapshots:
       broadcast-channel: 7.4.0
       bs58check: 4.0.0
 
-  '@ecadlabs/beacon-dapp@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-dapp@4.9.0-ecad':
     dependencies:
-      '@ecadlabs/beacon-core': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-transport-matrix': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-transport-postmessage': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-transport-walletconnect': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-types': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-ui': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-utils': 4.9.0-ecad-beta.6
+      '@ecadlabs/beacon-core': 4.9.0-ecad
+      '@ecadlabs/beacon-transport-matrix': 4.9.0-ecad
+      '@ecadlabs/beacon-transport-postmessage': 4.9.0-ecad
+      '@ecadlabs/beacon-transport-walletconnect': 4.9.0-ecad
+      '@ecadlabs/beacon-types': 4.9.0-ecad
+      '@ecadlabs/beacon-ui': 4.9.0-ecad
+      '@ecadlabs/beacon-utils': 4.9.0-ecad
       '@walletconnect/types': 2.18.0
       broadcast-channel: 7.4.0
       bs58check: 4.0.0
@@ -2465,25 +2441,25 @@ snapshots:
       - uploadthing
       - utf-8-validate
 
-  '@ecadlabs/beacon-transport-matrix@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-transport-matrix@4.9.0-ecad':
     dependencies:
-      '@ecadlabs/beacon-core': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-types': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-utils': 4.9.0-ecad-beta.6
+      '@ecadlabs/beacon-core': 4.9.0-ecad
+      '@ecadlabs/beacon-types': 4.9.0-ecad
+      '@ecadlabs/beacon-utils': 4.9.0-ecad
       '@stablelib/blake2b': 2.0.1
       '@stablelib/utf8': 2.1.0
 
-  '@ecadlabs/beacon-transport-postmessage@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-transport-postmessage@4.9.0-ecad':
     dependencies:
-      '@ecadlabs/beacon-core': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-types': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-utils': 4.9.0-ecad-beta.6
+      '@ecadlabs/beacon-core': 4.9.0-ecad
+      '@ecadlabs/beacon-types': 4.9.0-ecad
+      '@ecadlabs/beacon-utils': 4.9.0-ecad
 
-  '@ecadlabs/beacon-transport-walletconnect@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-transport-walletconnect@4.9.0-ecad':
     dependencies:
-      '@ecadlabs/beacon-core': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-types': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-utils': 4.9.0-ecad-beta.6
+      '@ecadlabs/beacon-core': 4.9.0-ecad
+      '@ecadlabs/beacon-types': 4.9.0-ecad
+      '@ecadlabs/beacon-utils': 4.9.0-ecad
       '@walletconnect/keyvaluestorage': 1.1.1
       '@walletconnect/sign-client': 2.18.0
       '@walletconnect/types': 2.18.0
@@ -2511,14 +2487,14 @@ snapshots:
       - uploadthing
       - utf-8-validate
 
-  '@ecadlabs/beacon-types@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-types@4.9.0-ecad':
     dependencies:
       '@types/chrome': 0.3.7
 
-  '@ecadlabs/beacon-ui@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-ui@4.9.0-ecad':
     dependencies:
-      '@ecadlabs/beacon-core': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-types': 4.9.0-ecad-beta.6
+      '@ecadlabs/beacon-core': 4.9.0-ecad
+      '@ecadlabs/beacon-types': 4.9.0-ecad
       qrcode: 1.5.4
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -2526,7 +2502,7 @@ snapshots:
       '@rollup/rollup-darwin-arm64': 4.68.7
       '@rollup/rollup-linux-x64-gnu': 4.68.7
 
-  '@ecadlabs/beacon-utils@4.9.0-ecad-beta.6':
+  '@ecadlabs/beacon-utils@4.9.0-ecad':
     dependencies:
       '@stablelib/blake2b': 2.0.1
       '@stablelib/bytes': 2.0.1
@@ -2972,13 +2948,13 @@ snapshots:
       '@stablelib/salsa20': 2.0.1
       '@stablelib/wipe': 2.0.1
 
-  '@taquito/beacon-wallet@file:vendor/d2915a1b/taquito-beacon-wallet-25.1.1.tgz':
+  '@taquito/beacon-wallet@25.2.0':
     dependencies:
-      '@ecadlabs/beacon-dapp': 4.9.0-ecad-beta.6
-      '@ecadlabs/beacon-types': 4.9.0-ecad-beta.6
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-      '@taquito/taquito': file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz
-      '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+      '@ecadlabs/beacon-dapp': 4.9.0-ecad
+      '@ecadlabs/beacon-types': 4.9.0-ecad
+      '@taquito/core': 25.2.0
+      '@taquito/taquito': 25.2.0
+      '@taquito/utils': 25.2.0
       '@types/chrome': 0.1.40
       '@types/react': 19.3.0
     transitivePeerDependencies:
@@ -3004,86 +2980,86 @@ snapshots:
       - uploadthing
       - utf-8-validate
 
-  '@taquito/core@file:vendor/d2915a1b/taquito-core-25.1.1.tgz': {}
+  '@taquito/core@25.2.0': {}
 
-  '@taquito/http-utils@file:vendor/d2915a1b/taquito-http-utils-25.1.1.tgz':
+  '@taquito/http-utils@25.2.0':
     dependencies:
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
+      '@taquito/core': 25.2.0
 
-  '@taquito/local-forging@file:vendor/d2915a1b/taquito-local-forging-25.1.1.tgz':
+  '@taquito/local-forging@25.2.0':
     dependencies:
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-      '@taquito/rpc': file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz
-      '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+      '@taquito/core': 25.2.0
+      '@taquito/rpc': 25.2.0
+      '@taquito/utils': 25.2.0
       bignumber.js: 10.0.2
 
-  '@taquito/michel-codec@file:vendor/d2915a1b/taquito-michel-codec-25.1.1.tgz':
+  '@taquito/michel-codec@25.2.0':
     dependencies:
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
+      '@taquito/core': 25.2.0
 
-  '@taquito/michelson-encoder@file:vendor/d2915a1b/taquito-michelson-encoder-25.1.1.tgz':
+  '@taquito/michelson-encoder@25.2.0':
     dependencies:
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-      '@taquito/rpc': file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz
-      '@taquito/signer': file:vendor/d2915a1b/taquito-signer-25.1.1.tgz
-      '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+      '@taquito/core': 25.2.0
+      '@taquito/rpc': 25.2.0
+      '@taquito/signer': 25.2.0
+      '@taquito/utils': 25.2.0
       bignumber.js: 10.0.2
       fast-json-stable-stringify: 2.1.0
 
-  '@taquito/rpc@file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz':
+  '@taquito/rpc@25.2.0':
     dependencies:
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-      '@taquito/http-utils': file:vendor/d2915a1b/taquito-http-utils-25.1.1.tgz
-      '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+      '@taquito/core': 25.2.0
+      '@taquito/http-utils': 25.2.0
+      '@taquito/utils': 25.2.0
       bignumber.js: 10.0.2
 
   '@taquito/sapling-wasm@0.3.0': {}
 
-  '@taquito/sapling@file:vendor/d2915a1b/taquito-sapling-25.1.1.tgz':
+  '@taquito/sapling@25.2.0':
     dependencies:
       '@noble/hashes': 2.4.0
       '@scure/bip39': 2.4.0
       '@stablelib/nacl': 2.0.1
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-      '@taquito/rpc': file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz
+      '@taquito/core': 25.2.0
+      '@taquito/rpc': 25.2.0
       '@taquito/sapling-wasm': 0.3.0
-      '@taquito/taquito': file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz
-      '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+      '@taquito/taquito': 25.2.0
+      '@taquito/utils': 25.2.0
       bignumber.js: 10.0.2
       blakejs: 1.2.1
 
-  '@taquito/signer@file:vendor/d2915a1b/taquito-signer-25.1.1.tgz':
+  '@taquito/signer@25.2.0':
     dependencies:
       '@noble/curves': 2.4.0
       '@noble/hashes': 2.4.0
       '@noble/post-quantum': 0.7.1
       '@scure/bip39': 2.4.0
       '@stablelib/nacl': 2.0.1
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-      '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+      '@taquito/core': 25.2.0
+      '@taquito/utils': 25.2.0
       '@types/bn.js': 5.2.0
       bn.js: 5.2.5
 
-  '@taquito/taquito@file:vendor/d2915a1b/taquito-taquito-25.1.1.tgz':
+  '@taquito/taquito@25.2.0':
     dependencies:
       '@noble/hashes': 2.4.0
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
-      '@taquito/http-utils': file:vendor/d2915a1b/taquito-http-utils-25.1.1.tgz
-      '@taquito/local-forging': file:vendor/d2915a1b/taquito-local-forging-25.1.1.tgz
-      '@taquito/michel-codec': file:vendor/d2915a1b/taquito-michel-codec-25.1.1.tgz
-      '@taquito/michelson-encoder': file:vendor/d2915a1b/taquito-michelson-encoder-25.1.1.tgz
-      '@taquito/rpc': file:vendor/d2915a1b/taquito-rpc-25.1.1.tgz
-      '@taquito/signer': file:vendor/d2915a1b/taquito-signer-25.1.1.tgz
-      '@taquito/utils': file:vendor/d2915a1b/taquito-utils-25.1.1.tgz
+      '@taquito/core': 25.2.0
+      '@taquito/http-utils': 25.2.0
+      '@taquito/local-forging': 25.2.0
+      '@taquito/michel-codec': 25.2.0
+      '@taquito/michelson-encoder': 25.2.0
+      '@taquito/rpc': 25.2.0
+      '@taquito/signer': 25.2.0
+      '@taquito/utils': 25.2.0
       bignumber.js: 10.0.2
       rxjs: 7.8.2
 
-  '@taquito/utils@file:vendor/d2915a1b/taquito-utils-25.1.1.tgz':
+  '@taquito/utils@25.2.0':
     dependencies:
       '@noble/curves': 2.4.0
       '@noble/hashes': 2.4.0
       '@noble/post-quantum': 0.7.1
-      '@taquito/core': file:vendor/d2915a1b/taquito-core-25.1.1.tgz
+      '@taquito/core': 25.2.0
       bignumber.js: 10.0.2
       bs58check: 4.0.0
 

@@ -9,10 +9,7 @@ const scope = self as unknown as {
 };
 async function act(request: OrderRequest): Promise<OrderResponse> {
   const { action, variant, snapshot } = request;
-  const sdk =
-    variant === 'current-default'
-      ? await import('@sapling-order/baseline')
-      : await import('@sapling-order/candidate');
+  const sdk = await import('@taquito/sapling');
   const keys = await Promise.all(
     Object.values(fixture.mnemonics).map(async (mnemonic) =>
       sdk.InMemorySpendingKey.fromMnemonic(mnemonic),
