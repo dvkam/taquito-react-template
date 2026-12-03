@@ -86,6 +86,18 @@ it('starts public and removes private data across keyboard role changes', async 
   expect(screen.getByText(/not access rights/)).toBeDefined();
 });
 
+it('explains per-spend rk publicly and per-output trapdoors to each recipient', async () => {
+  const user = userEvent.setup();
+  render(<PoolPerspectives publicHistory={history} view={view} />);
+  const observer = screen.getByRole('region', { name: 'Public chain report' });
+  expect(observer.textContent).toMatch(/input and output counts/);
+  expect(observer.textContent).toMatch(/fresh one per spend/);
+  await user.click(screen.getByRole('button', { name: /^Bob$/ }));
+  const bob = screen.getByRole('region', { name: 'Bob viewing key report' });
+  expect(bob.textContent).toMatch(/Bob reads only notes sent to this key/);
+  expect(bob.textContent).toMatch(/own commitment trapdoor/);
+});
+
 it('formats integer mutez exactly, including fees and negative public deltas', () => {
   expect(xtz('10000001')).toBe('10.000001 XTZ');
   expect(xtz('584129')).toBe('0.584129 XTZ');

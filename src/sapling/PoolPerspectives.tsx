@@ -12,8 +12,13 @@ function PublicReport({ history }: { history: PublicPoolState[] }) {
     <section aria-label="Public chain report" className="pool-perspective">
       <h4>What the chain reveals</h4>
       <p>
-        Amounts entering or leaving the pool are public. A private update does not reveal its
-        recipients or note values directly.
+        Public data shows input and output counts, amounts entering and leaving the pool, and
+        timing. A private transfer does not reveal its recipients or note values.
+      </p>
+      <p>
+        Each spend also shows a re-randomized key (rk). Taquito 25.1.3 and 25.2.0 draw a fresh one
+        per spend. Version 25.1.2 and older, and the 25.2.0 betas, repeated one rk across every
+        spend in a transaction, which showed that a single key authorized all of them.
       </p>
       <dl>
         <div>
@@ -108,6 +113,13 @@ function PrivateReport({
       <p>
         The worker decrypted these values with {owner}'s demo key. A viewing key can inspect notes.
         It does not authorize spending.
+      </p>
+      <p>
+        {owner} reads only notes sent to this key, plus notes this key sent. Every output carries
+        its own commitment trapdoor, so decrypting one note does not let {owner} confirm guesses
+        about the other outputs of the same transaction. Taquito 25.1.2 and older, and the 25.2.0
+        betas, shared one trapdoor across all outputs, which let a recipient check a guessed amount
+        for the sender's change.
       </p>
       <dl>
         <div>
