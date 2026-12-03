@@ -9,14 +9,13 @@ let busy = false;
 async function act({ action, snapshot, parameterBaseUrl }: PoolRequest): Promise<PoolResponse> {
   const { InMemorySpendingKey, SaplingToolkit, preloadSaplingParams, initSapling } =
     await import('@taquito/sapling');
-  const alice = await InMemorySpendingKey.fromMnemonic(fixture.mnemonic);
-  // Published disposable fixtures, never user secrets.
-  const bob = await InMemorySpendingKey.fromMnemonic(
-    'legal winner thank year wave sausage worth useful legal winner thank yellow',
-  );
-  const unrelated = await InMemorySpendingKey.fromMnemonic(
-    'letter advice cage absurd amount doctor acoustic avoid letter advice cage above',
-  );
+  const key = async (mnemonic: string) => InMemorySpendingKey.fromMnemonic(mnemonic);
+  const { mnemonics } = fixture;
+  const [alice, bob, unrelated] = await Promise.all([
+    key(mnemonics.alice),
+    key(mnemonics.bob),
+    key(mnemonics.unrelated),
+  ]);
   const provider = new Proxy(
     {},
     {

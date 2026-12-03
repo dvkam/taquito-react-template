@@ -49,7 +49,7 @@ async function prepare(request: WorkerRequest) {
     const preloadMs = performance.now() - loadStart;
     scope.postMessage({ id, type: 'stage', stage: 'proving' });
     const proofStart = performance.now();
-    const key = await InMemorySpendingKey.fromMnemonic(fixture.mnemonic);
+    const key = await InMemorySpendingKey.fromMnemonic(fixture.mnemonics.alice);
     const viewingKey = await key.getSaplingViewingKeyProvider();
     const { address: recipient } = await viewingKey.getAddress();
     // Only public read-provider calls are replaced. The SDK and WASM prove the real transaction.

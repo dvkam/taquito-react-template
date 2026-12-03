@@ -13,13 +13,10 @@ async function act(request: OrderRequest): Promise<OrderResponse> {
     variant === 'current-default'
       ? await import('@sapling-order/baseline')
       : await import('@sapling-order/candidate');
-  const mnemonics = [
-    fixture.mnemonic,
-    'legal winner thank year wave sausage worth useful legal winner thank yellow',
-    'letter advice cage absurd amount doctor acoustic avoid letter advice cage above',
-  ];
   const keys = await Promise.all(
-    mnemonics.map(async (mnemonic) => sdk.InMemorySpendingKey.fromMnemonic(mnemonic)),
+    Object.values(fixture.mnemonics).map(async (mnemonic) =>
+      sdk.InMemorySpendingKey.fromMnemonic(mnemonic),
+    ),
   );
   const details = {
     contractAddress: snapshot.contractAddress,
