@@ -1,0 +1,102 @@
+
+ RUN  v5.0.5 <repo>
+
+ ❯ src/sapling/evidence-randomness.test.ts (13 tests | 10 failed) 1246ms
+   ❯ committed Sapling evidence (13)
+     × sapling-refresh-2026-10-28/compatibility/baseline-cycle.json uses a fresh rcm per output and a fresh rk per spend 304ms
+     × sapling-refresh-2026-10-28/compatibility/baseline-shield.json uses a fresh rcm per output and a fresh rk per spend 29ms
+     × sapling-refresh-2026-10-28/compatibility/candidate-default-cycle.json uses a fresh rcm per output and a fresh rk per spend 106ms
+     × sapling-refresh-2026-10-28/compatibility/candidate-randomized-cycle.json uses a fresh rcm per output and a fresh rk per spend 165ms
+     × sapling-refresh-2026-10-28/compatibility/candidate-randomized-shield.json uses a fresh rcm per output and a fresh rk per spend 27ms
+     ✓ sdk-refresh-2026-11-20/browsers/chromium-proof-evidence.json uses a fresh rcm per output and a fresh rk per spend 12ms
+     ✓ sdk-refresh-2026-11-20/browsers/firefox-proof-evidence.json uses a fresh rcm per output and a fresh rk per spend 11ms
+     ✓ sdk-refresh-2026-11-20/browsers/webkit-proof-evidence.json uses a fresh rcm per output and a fresh rk per spend 12ms
+     × sdk-refresh-2026-11-20/protocol/current-default-output-order-evidence.json uses a fresh rcm per output and a fresh rk per spend 165ms
+     × sdk-refresh-2026-11-20/protocol/current-default-shield-evidence.json uses a fresh rcm per output and a fresh rk per spend 30ms
+     × sdk-refresh-2026-11-20/protocol/current-preserve-output-order-evidence.json uses a fresh rcm per output and a fresh rk per spend 97ms
+     × sdk-refresh-2026-11-20/protocol/current-randomized-output-order-evidence.json uses a fresh rcm per output and a fresh rk per spend 176ms
+     × sdk-refresh-2026-11-20/protocol/current-randomized-shield-evidence.json uses a fresh rcm per output and a fresh rk per spend 29ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sapling-refresh-2026-10-28/compatibility/baseline-cycle.json uses a fresh rcm per output and a fresh rk per spend
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sapling-refresh-2026-10-28/compatibility/candidate-randomized-cycle.json uses a fresh rcm per output and a fresh rk per spend
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sdk-refresh-2026-11-20/protocol/current-default-output-order-evidence.json uses a fresh rcm per output and a fresh rk per spend
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sdk-refresh-2026-11-20/protocol/current-randomized-output-order-evidence.json uses a fresh rcm per output and a fresh rk per spend
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "transaction 1: 2 outputs share rcm",
++   "transaction 4: 2 outputs share rcm",
++   "transaction 5: 2 spends share rk",
++   "transaction 5: 3 outputs share rcm",
++   "transaction 6: 2 outputs share rcm",
++ ]
+
+ ❯ src/sapling/evidence-randomness.test.ts:67:33
+     65|     '%s uses a fresh rcm per output and a fresh rk per spend',
+     66|     async (_name, file) => {
+     67|       expect(await reuse(file)).toEqual([]);
+       |                                 ^
+     68|     },
+     69|     60_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sapling-refresh-2026-10-28/compatibility/baseline-shield.json uses a fresh rcm per output and a fresh rk per spend
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sapling-refresh-2026-10-28/compatibility/candidate-randomized-shield.json uses a fresh rcm per output and a fresh rk per spend
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sdk-refresh-2026-11-20/protocol/current-default-shield-evidence.json uses a fresh rcm per output and a fresh rk per spend
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sdk-refresh-2026-11-20/protocol/current-randomized-shield-evidence.json uses a fresh rcm per output and a fresh rk per spend
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "transaction 0: 2 outputs share rcm",
++ ]
+
+ ❯ src/sapling/evidence-randomness.test.ts:67:33
+     65|     '%s uses a fresh rcm per output and a fresh rk per spend',
+     66|     async (_name, file) => {
+     67|       expect(await reuse(file)).toEqual([]);
+       |                                 ^
+     68|     },
+     69|     60_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sapling-refresh-2026-10-28/compatibility/candidate-default-cycle.json uses a fresh rcm per output and a fresh rk per spend
+ FAIL  src/sapling/evidence-randomness.test.ts > committed Sapling evidence > sdk-refresh-2026-11-20/protocol/current-preserve-output-order-evidence.json uses a fresh rcm per output and a fresh rk per spend
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "transaction 1: 2 outputs share rcm",
++   "transaction 3: 2 outputs share rcm",
++ ]
+
+ ❯ src/sapling/evidence-randomness.test.ts:67:33
+     65|     '%s uses a fresh rcm per output and a fresh rk per spend',
+     66|     async (_name, file) => {
+     67|       expect(await reuse(file)).toEqual([]);
+       |                                 ^
+     68|     },
+     69|     60_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 3 passed (13)
+   Start at  11:26:21
+   Duration  1.92s (tests 71%, import 15%, setup 7%, transform 6%)
+

@@ -1,0 +1,14 @@
+
+ RUN  v5.0.5 <repo>
+
+ ✓ src/sapling/randomness.proof.test.ts (2 tests) 524129ms
+   ✓ default output order (1)
+     ✓ draws a fresh rcm for every output and a fresh rk for every spend 290569ms
+   ✓ randomized output order (1)
+     ✓ draws a fresh rcm for every output and a fresh rk for every spend 232021ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:29:59
+   Duration  524.72s (tests 100%)
+

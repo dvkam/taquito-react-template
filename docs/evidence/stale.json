@@ -1,0 +1,17 @@
+{
+  "advisory": "GHSA-6r9w-cxjj-5776",
+  "reason": "Produced with Taquito builds from before the fix: one commitment trapdoor (rcm) per transaction and one spend re-randomizer per call, so outputs share rcm and spends share rk.",
+  "directories": ["sapling-refresh-2026-10-28", "sdk-refresh-2026-11-20"],
+  "filesWithReuse": [
+    "sapling-refresh-2026-10-28/compatibility/baseline-cycle.json",
+    "sapling-refresh-2026-10-28/compatibility/baseline-shield.json",
+    "sapling-refresh-2026-10-28/compatibility/candidate-default-cycle.json",
+    "sapling-refresh-2026-10-28/compatibility/candidate-randomized-cycle.json",
+    "sapling-refresh-2026-10-28/compatibility/candidate-randomized-shield.json",
+    "sdk-refresh-2026-11-20/protocol/current-default-output-order-evidence.json",
+    "sdk-refresh-2026-11-20/protocol/current-default-shield-evidence.json",
+    "sdk-refresh-2026-11-20/protocol/current-preserve-output-order-evidence.json",
+    "sdk-refresh-2026-11-20/protocol/current-randomized-output-order-evidence.json",
+    "sdk-refresh-2026-11-20/protocol/current-randomized-shield-evidence.json"
+  ]
+}
