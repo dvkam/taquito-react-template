@@ -8,6 +8,7 @@
     "build": "pnpm run check && pnpm test && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:proofs": "vitest run --config vitest.proofs.config.ts",
     "lint": "oxlint --type-aware --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

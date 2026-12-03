@@ -1,5 +1,7 @@
 # Sapling refresh evidence, 28 October 2026
 
+> **Stale.** Both SDK builds used here predate the fix for [GHSA-6r9w-cxjj-5776](https://github.com/ecadlabs/taquito/security/advisories/GHSA-6r9w-cxjj-5776). They draw one commitment trapdoor (rcm) per transaction and one spend re-randomizer per call. Every multi-output transaction in `compatibility/` shares one rcm across its outputs, and the two-input spends in the cycle files show the same `rk`. The position measurements in `privacy/` use mocked cryptography and still describe output order. Do not use these transactions as examples of correct Sapling construction. See [the evidence index](../README.md) for the current run.
+
 SDK baseline `e9a573bbb2699a64bfdc5bb1416c90015557b178`. Candidate `179d34c3f90b0bc33df9b98b0d8b72c8e8a2d891`. Template base `44d26ba`; runtime and measurement changes are committed through `c97a66e`. Later commits update documentation and retain evidence.
 
 The SDK rebase retains the previous contribution's Sapling file contents exactly. Upstream dependency packages changed. The template rebase includes the previously merged wallet cancellation changes. Both rebases completed without conflicts.

@@ -1,0 +1,42 @@
+
+ RUN  v5.0.5 <repo>
+
+ ❯ src/sapling/randomness.proof.test.ts (2 tests | 2 failed) 577768ms
+   ❯ default output order (1)
+     × draws a fresh rcm for every output and a fresh rk for every spend 291361ms
+   ❯ randomized output order (1)
+     × draws a fresh rcm for every output and a fresh rk for every spend 285082ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/sapling/randomness.proof.test.ts > default output order > draws a fresh rcm for every output and a fresh rk for every spend
+ FAIL  src/sapling/randomness.proof.test.ts > randomized output order > draws a fresh rcm for every output and a fresh rk for every spend
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "shield to two recipients: outputs share rcm",
++   "transfer with change: outputs share rcm",
++   "two-input transfer with change: outputs share rcm",
++   "two-input transfer with change: spends share rk",
++ ]
+
+ ❯ src/sapling/randomness.proof.test.ts:195:7
+    193|         ...record.repeatedRks.map(() => `${record.action}: spends shar…
+    194|       ]),
+    195|     ).toEqual([]);
+       |       ^
+    196|   }, 900_000);
+    197| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:16:31
+   Duration  578.39s (tests 100%)
+
